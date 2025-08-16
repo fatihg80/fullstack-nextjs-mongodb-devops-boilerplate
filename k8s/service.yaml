@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Service
+metadata: { name: nextjs-svc }
+spec:
+  selector: { app: nextjs-mongo }
+  ports: [ { port: 80, targetPort: 3000 } ]
+  type: ClusterIP

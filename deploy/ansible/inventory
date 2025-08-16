@@ -1,0 +1,2 @@
+[web]
+ec2host ansible_host=YOUR.EC2.PUBLIC.IP

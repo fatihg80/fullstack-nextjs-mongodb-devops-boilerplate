@@ -1,0 +1,5 @@
+region="us-east-1"
+bucket_name="devops-monorepo-artifacts-123456"
+ami_id="ami-0fc5d935ebf8bc3bc"
+instance_type="t3.micro"
+env="dev"

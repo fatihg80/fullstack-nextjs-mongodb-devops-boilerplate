@@ -1,0 +1,30 @@
+---
+- name: Provision EC2 for Next.js app
+  hosts: web
+  become: yes
+
+  vars:
+    app_image: "ghcr.io/OWNER/nextjs-mongo:latest"
+    mongodb_uri: "mongodb+srv://<USER>:<PASS>@<CLUSTER>.mongodb.net/<DB>?retryWrites=true&w=majority&appName=APP"  # Atlas example
+
+  tasks:
+    - name: Install Docker
+      package:
+        name: docker
+        state: present
+
+    - name: Enable + start Docker
+      service:
+        name: docker
+        enabled: true
+        state: started
+
+    - name: Run Next.js container
+      community.docker.docker_container:
+        name: nextjs-web
+        image: "{{ app_image }}"
+        env:
+          MONGODB_URI: "{{ mongodb_uri }}"
+        published_ports:
+          - "80:3000"
+        restart_policy: always

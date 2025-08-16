@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nextjs-mongo
+  labels: { app: nextjs-mongo }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: nextjs-mongo }
+  template:
+    metadata: { labels: { app: nextjs-mongo } }
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/OWNER/nextjs-mongo:latest
+          ports: [ { containerPort: 3000 } ]
+          env:
+            - name: MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-secret
+                  key: uri
+          readinessProbe:
+            httpGet: { path: /api/health, port: 3000 }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /api/health, port: 3000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10

@@ -1,0 +1,25 @@
+name: ci
+on:
+  push: { branches: ["main"] }
+  pull_request:
+jobs:
+  build-test-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Install
+        run: cd app && npm i
+      - name: Build
+        run: cd app && npm run build
+      - name: Docker build
+        run: docker build -t nextjs-mongo:ci .
+      # Optional: GHCR publish
+      # - name: GHCR login
+      #   run: echo "${{ secrets.CR_PAT }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      # - name: Push
+      #   run: |
+      #     IMAGE=ghcr.io/${{ github.repository_owner }}/nextjs-mongo:latest
+      #     docker tag nextjs-mongo:ci $IMAGE
+      #     docker push $IMAGE
